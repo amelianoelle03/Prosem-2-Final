@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171715"><meta name="description" content="An interactive exploration of human expression and art history.">
+  <title>Emotion Through Art</title><link rel="stylesheet" href="styles.css?v=editorial-cover">
+  <script defer src="content.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar"><a href="#home" class="wordmark" data-home>EMOTION THROUGH ART</a><nav><button data-show="experience">Experience</button><button data-show="gallery">Collection <span class="nav-count">07</span></button></nav></header>
+  <main>
+    <section id="home" class="home view">
+      <div class="home-copy"><p class="eyebrow">A study in looking · Interactive exhibition</p><h1>EMOTION<br><i>THROUGH</i><br>ART</h1><p class="home-subtitle">An interactive exploration of human emotion, machine learning, and artistic expression.</p><p class="intro">Make an expression and see how a machine trained to recognize faces connects it with art history. The model offers a prediction, not a definitive account of how anyone feels.</p><button class="button light" data-start>Start experience <span>↗</span></button><button class="text-button" data-show="gallery">Browse collection</button></div>
+      <p class="home-index">01—07 &nbsp; / &nbsp; LOOKING, CLASSIFYING, INTERPRETING</p>
+    </section>
+    <section id="experience" class="experience view" hidden>
+      <div class="experience-intro"><p class="eyebrow">The looking room <span class="live-dot"></span></p><h2>Hold an expression.<br><i>Meet a painting.</i></h2><p>The camera stays on this device. Your expression is classified by the selected model; it cannot tell you what you truly feel.</p></div>
+      <div class="gallery-layout">
+        <aside class="camera-panel">
+          <div class="panel-label"><span>01 / LIVE PORTRAIT</span><span data-camera-status>CAMERA OFF</span></div>
+          <div class="video-wrap"><video id="webcam" autoplay playsinline muted></video><div class="video-placeholder" data-video-placeholder><span class="reticle">◎</span><span>Camera portrait will appear here</span></div><div class="loading" data-loading hidden><span class="spinner"></span><span>Loading image model…</span></div></div>
+          <div class="prediction"><span class="eyebrow">PREDICTED EXPRESSION</span><strong data-prediction>Waiting for you</strong><div class="confidence-row"><span data-confidence>—%</span><span>CONFIDENCE</span></div><div class="meter"><span data-meter></span></div></div>
+          <div class="camera-actions"><button class="button light" data-start>Start camera</button><button class="button outline" data-stop disabled>Stop camera</button></div>
+          <p class="model-status" role="status" data-status>Choose Start camera to begin. Keep your face centered and evenly lit for clearer predictions.</p>
+        </aside>
+        <section class="art-panel" aria-live="polite"><div class="panel-label"><span>02 / THE COLLECTION RESPONDS</span><span data-art-index>—</span></div><div class="art-display"><div class="art-placeholder" data-art-placeholder><span>MAKE A FACE.<br>SEE WHAT FOLLOWS.</span><small>A single work appears after two matching predictions above 50% confidence.</small></div><img data-current-art hidden alt=""><div class="art-overlay" data-art-overlay hidden></div></div><div class="art-details"><div><p class="eyebrow" data-art-emotion>Awaiting a prediction</p><h2 data-art-title>Your expression, in the space between.</h2><p class="artist-line" data-art-artist>Artworks appear here when local image files are added.</p></div></div><div class="art-description"><p data-art-description>Predictions below 50% do not change the display. Two matching predictions are required to reduce rapid switching.</p><p data-art-connection></p></div><div class="art-actions"><button class="text-button" data-show="gallery">Browse collection ↗</button></div></section>
+      </div>
+      <p class="disclaimer">Facial expression classification can be uncertain and culturally or situationally biased. Treat the result as an experimental reading, not a psychological assessment.</p>
+    </section>
+    <section id="gallery" class="collection view" hidden><div class="collection-heading"><p class="eyebrow">The collection · 07 model labels</p><h2>Works in <i>correspondence.</i></h2><p>Each section uses an exact Teachable Machine label and shows its matching artwork with a short description.</p></div><div class="collection-sections" data-collection></div><button class="button light" data-show="experience">Return to the experience ↗</button></section>
+  </main>
+  <footer><span>EMOTION THROUGH ART</span><span>AN EXPERIMENT IN LOOKING, NOT DIAGNOSIS</span><span>MODEL · TEACHABLE MACHINE</span></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
+</body></html>
